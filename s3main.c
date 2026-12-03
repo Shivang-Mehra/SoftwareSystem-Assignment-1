@@ -1,38 +1,25 @@
 #include "s3.h"
 
 int main(int argc, char *argv[]){
-
-    ///Stores the command line input
     char line[MAX_LINE];
+    char lwd[MAX_PATH_LEN];   //last working directory, for cd -
 
-    ///The last (previous) working directory 
-    char lwd[MAX_PROMPT_LEN-6]; 
+    init_lwd(lwd);
 
-    init_lwd(lwd);///Implement this function: initializes lwd with the cwd (using getcwd)
-
+    //started as a subshell, run argv[1] then exit (no prompt)
     if(argc > 1){
-        strncpy(line, argv[1], MAX_LINE-1);
+        strncpy(line, argv[1], MAX_LINE - 1);
         line[MAX_LINE - 1] = '\0';
-
-        if(command_with_batch(line)){
-            launch_batch_commands(line, lwd);
-        }else{
-            run_unit(line, lwd);
-        }
+        run_line(line, lwd);
         return 0;
     }
 
-
     while (1) {
         read_command_line(line, lwd);
+        history_add(line);
 
-        if(command_with_batch(line)){
-            launch_batch_commands(line, lwd);
-        }
-        else{///Implement this function
-            run_unit(line, lwd);
-        }
+        run_line(line, lwd);
     }
+
     return 0;
-    
 }
