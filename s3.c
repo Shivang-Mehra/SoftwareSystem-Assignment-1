@@ -202,6 +202,7 @@ int split_at_depth0(char line[], char delim, char *pieces[], int max){
     }
     return count;
 }
+
 int command_with_pipe(char line[]){
     return has_delim_at_depth0(line, '|');
 }
@@ -307,12 +308,6 @@ void exec_stage(char *args[], int argsc, char *inner){
     }else if(strcmp(args[ARG_PROGNAME], "history") == 0){
         print_history();
         exit(0);
-    }else{
-        child(args, argsc);
-    }
-
-    if(inner != NULL){
-        child_subshell(inner);
     }else{
         child(args, argsc);
     }

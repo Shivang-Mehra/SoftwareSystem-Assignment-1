@@ -1,2 +1,0 @@
-fgets failed: Success
-[/home/harshit/software/SoftwareSystem-Assignment-1 s3]$ 
